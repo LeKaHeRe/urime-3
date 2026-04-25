@@ -1,0 +1,184 @@
+@import url('https://fonts.googleapis.com/css?family=Lobster');
+@import url('https://fonts.googleapis.com/css?family=Indie+Flower');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: #2b0018;
+}
+
+/* ================= CARD ================= */
+
+#card, #card-front, #card-inside {
+  height: 580px;
+}
+
+#card {
+  width: 960px;
+  margin: auto;
+  position: absolute;
+  top:0; bottom:0; left:0px; right:500px;
+
+  transform-style: preserve-3d;
+  perspective: 5000px;
+  transform: translateX(-0%);
+  transition: transform none;
+}
+
+/* ================= FRONT ================= */
+
+#card-front {
+  width: 50%;
+  left: 50%;
+  position: absolute;
+  background: linear-gradient(#ff038f, #a3006b);
+  transform-origin: left;
+  transition: transform 1s linear;
+  backface-visibility: hidden;
+  z-index: 10;
+}
+
+/* ================= INSIDE ================= */
+
+#card-inside {
+  width: 50%;
+  left: 50%;
+  position: absolute;
+  background: #5e0034;
+  box-shadow: inset 2px 0 5px rgba(255, 255, 255, 0.695);
+}
+
+/* ================= TEXT ================= */
+
+.wrap {
+  padding: 2em;
+  height: 100%;
+}
+
+#card h1 {
+  text-align: center;
+  font-family: 'Lobster', cursive;
+  font-size: 60px;
+  color: white;
+}
+
+.wishesFont {
+  font-family: 'Indie Flower', cursive;
+  font-size: 18px;
+  color: white;
+}
+
+p.signed {
+  text-align: center;
+  margin-top: 20px;
+}
+
+/* ================= BUTTONS ================= */
+
+button {
+  position: absolute;
+  bottom: 20px;
+  right: -12px;
+  background: #F44;
+  color: white;
+  font-size: 20px;
+  padding: 10px;
+  border: none;
+  cursor: pointer;
+}
+
+#close {
+  display: none;
+}
+
+/* ================= ANIMATION STATES ================= */
+
+/* HALF OPEN */
+#card.open-half #card-front {
+  transform: rotateY(-90deg);
+}
+
+/* FULL OPEN */
+#card.open-fully {
+  transform: translateX(0%);
+}
+
+#card.open-fully #card-front {
+  transform: rotateY(-180deg);
+}
+
+/* CLOSE HALF */
+#card.close-half #card-front {
+  transform: rotateY(-90deg);
+}
+
+/* BUTTON SWITCH */
+#card.open-fully #open {
+  display: none;
+}
+
+#card.open-fully #close {
+  display: block;
+}
+
+/* ================= POLAROID ================= */
+
+.card-front_inside {
+  position: absolute;
+  top:0; bottom:0; left:0; right:0;
+  margin:auto;
+  width: 70%;
+  height: 70%;
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+}
+
+.polaroid {
+  width: 240px;
+  height: 220px;
+  margin: auto;
+  background: #fff;
+  border: 8px solid #fff;
+  border-bottom: 40px solid #fff;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+
+.img {
+  width: 100%;
+  height: 100%;
+  background: url("https://picsum.photos/300") center/cover;
+}
+
+/* ================= CAKE ================= */
+
+.cake_and_velas {
+  position: absolute;
+  bottom: 25%;
+  left: 0;
+  right: 0;
+  text-align: center;
+}
+
+#cake {
+  width: 200px;
+  margin-top: 20px;
+}
+
+/* ================= FIRE ================= */
+
+.fuego {
+  width: 6px;
+  height: 18px;
+  background: orange;
+  border-radius: 50%;
+  margin: auto;
+  animation: fuego 1s infinite;
+}
+
+@keyframes fuego {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.5); opacity: 0.5; }
+  100% { transform: scale(1); opacity: 1; }
+}
